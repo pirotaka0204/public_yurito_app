@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #F5F0E8;
+  --bg-card: #FFFFFF;
+  --text-primary: #3D3D3D;
+  --text-muted: #888;
+  --accent: #E87A2A;
+  --done: #A8C5A0;
+  --border-radius: 16px;
+  font-family: "BIZ UDGothic", "UD Digi Kyokasho", "Hiragino Sans", "Meiryo", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+
+/* Disable iOS bounce scroll globally */
+body {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+}
+
+/* Allow vertical scroll even when touch starts on an input/select */
+input, select, textarea {
+  touch-action: pan-y;
+}
+
+/* Tap feedback for interactive elements */
+.tap-card {
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 100ms ease-out, opacity 100ms ease-out;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tap-card:active {
+  transform: scale(0.95);
+  opacity: 0.85;
+}
+
+/* Slide-in animation */
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes slideInLeft {
+  from { transform: translateX(-100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scaleIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-slide-right { animation: slideInRight 350ms ease-out; }
+.animate-slide-left { animation: slideInLeft 350ms ease-out; }
+.animate-fade { animation: fadeIn 350ms ease-out; }
+.animate-scale { animation: scaleIn 350ms ease-out; }
+
+/* Skeleton loader */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #E8E4DC 25%, #F0EDE6 50%, #E8E4DC 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--border-radius);
+}
+
+/* Scrollable areas */
+.scroll-area {
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  height: 100%;
+}
+
+/* Progress bar animation */
+@keyframes progressShrink {
+  from { width: var(--start-width, 100%); }
+}

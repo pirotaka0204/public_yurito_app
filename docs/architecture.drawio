@@ -1,0 +1,301 @@
+<mxfile host="Electron" version="21.0.0">
+  <diagram name="ゆりとアプリ 構成図" id="architecture">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ===== Title ===== -->
+        <mxCell id="title" value="ゆりとアプリ — システム構成図" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="20" width="520" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Vercel CDN Layer ===== -->
+        <mxCell id="vercel-bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;verticalAlign=top;fontSize=11;fontStyle=1;arcSize=3;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vercel-label" value="Vercel CDN  ／  PWA (Workbox Service Worker + precache)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="80" width="1120" height="60" as="geometry" />
+        </mxCell>
+
+        <!-- ===== React App Container ===== -->
+        <mxCell id="app-bg" value="React 19 + TypeScript + Tailwind CSS v4" style="swimlane;startSize=30;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="1120" height="480" as="geometry" />
+        </mxCell>
+
+        <!-- Firebase Auth Gate -->
+        <mxCell id="authgate" value="AuthGate&#xa;(Firebase Auth&#xa;+ メールホワイトリスト)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="460" y="40" width="160" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- React Router -->
+        <mxCell id="router" value="React Router v7" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="460" y="110" width="160" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Viewer Screens (left) ===== -->
+        <mxCell id="viewer-bg" value="子ども画面  /view" style="swimlane;startSize=28;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="20" y="160" width="400" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="viewerlayout" value="ViewerLayout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="viewer-bg">
+          <mxGeometry x="135" y="35" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="dayview" value="DayView&#xa;(カレンダー)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="viewer-bg">
+          <mxGeometry x="15" y="90" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="placeview" value="PlaceView&#xa;(場所・活動)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="viewer-bg">
+          <mxGeometry x="145" y="90" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="activitydetail" value="ActivityDetail&#xa;(詳細・タイマー)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="viewer-bg">
+          <mxGeometry x="275" y="90" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="copingboard" value="CopingBoard&#xa;(よりそいカード)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="viewer-bg">
+          <mxGeometry x="15" y="150" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="rewardtimer" value="RewardTimer&#xa;(ごほうびタイマー)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="viewer-bg">
+          <mxGeometry x="145" y="150" width="110" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="changealert" value="ChangeAlert&#xa;(変更通知)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="viewer-bg">
+          <mxGeometry x="275" y="150" width="110" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Shared Components (center) ===== -->
+        <mxCell id="shared-bg" value="共通コンポーネント" style="swimlane;startSize=28;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="440" y="160" width="200" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="cardimage" value="CardImage" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="shared-bg">
+          <mxGeometry x="35" y="40" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="weekstrip" value="WeekStrip / MonthCalendar" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="shared-bg">
+          <mxGeometry x="35" y="80" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cardpicker" value="CardLibraryPicker" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="shared-bg">
+          <mxGeometry x="35" y="120" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="pingate" value="PinGate" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="shared-bg">
+          <mxGeometry x="35" y="160" width="130" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Admin Screens (right) ===== -->
+        <mxCell id="admin-bg" value="管理画面  /admin" style="swimlane;startSize=28;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="660" y="160" width="440" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="adminlayout" value="AdminLayout" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="admin-bg">
+          <mxGeometry x="155" y="35" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="schedulelist" value="ScheduleList&#xa;(カレンダー一覧)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="admin-bg">
+          <mxGeometry x="15" y="90" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="scheduleeditor" value="ScheduleEditor&#xa;(スケジュール編集)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="admin-bg">
+          <mxGeometry x="155" y="90" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="settings" value="Settings&#xa;(設定・テンプレ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="admin-bg">
+          <mxGeometry x="295" y="90" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="copingcardeditor" value="CopingCardEditor&#xa;(よりそいカード)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="admin-bg">
+          <mxGeometry x="15" y="150" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="usercardmanager" value="UserCardManager&#xa;(マイカード)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="admin-bg">
+          <mxGeometry x="155" y="150" width="120" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="templatebinding" value="TemplateBinding&#xa;Modal" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="admin-bg">
+          <mxGeometry x="295" y="150" width="120" height="40" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Zustand Stores ===== -->
+        <mxCell id="zustand-bg" value="状態管理 (Zustand v5)" style="swimlane;startSize=28;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="20" y="393" width="1080" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- ===== State + Repo row ===== -->
+        <mxCell id="schedulestore2" value="scheduleStore" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="30" y="345" width="135" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="settingsstore" value="settingsStore&#xa;(localStorage)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="180" y="345" width="135" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="uistore" value="uiStore" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="330" y="345" width="100" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Repository Layer Row 1 ===== -->
+        <mxCell id="repo-bg" value="Repository Layer  (db/)" style="swimlane;startSize=28;fillColor=#e1d5e7;strokeColor=#9673a6;fontStyle=1;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="20" y="390" width="1080" height="30" as="geometry" />
+        </mxCell>
+
+        <mxCell id="schedulerepo" value="scheduleRepo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="30" y="392" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="progressrepo" value="progressRepo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="165" y="392" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="usercardrepo" value="userCardRepo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="300" y="392" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="copingcardrepo" value="copingCardRepo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="435" y="392" width="120" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="imagerepo" value="imageRepo&#xa;(Firestore+Storage)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="570" y="392" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="sublocationrepo" value="subLocationPresetRepo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="715" y="392" width="145" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="dexie" value="Dexie (IndexedDB)&#xa;※後方互換スキーマのみ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="875" y="392" width="185" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Repository Layer Row 2 (AI 関連) ===== -->
+        <mxCell id="visualstoryrepo" value="visualStoryRepo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="30" y="435" width="145" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="storyjobsrepo" value="storyJobRepo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="190" y="435" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="importjobrepo" value="importJobRepo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="335" y="435" width="130" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="storyimporter" value="ScheduleImporter&#xa;(時間割インポートUI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="550" y="435" width="175" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="storybuilder" value="StoryBuilderModal&#xa;(変更まんが作成UI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="app-bg">
+          <mxGeometry x="740" y="435" width="175" height="35" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Firebase Layer ===== -->
+        <mxCell id="firebase-bg" value="Firebase (Google Cloud)" style="swimlane;startSize=30;fillColor=#ffe6cc;strokeColor=#d79b00;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="660" width="820" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="firebaseauth" value="Firebase Auth&#xa;(Google Sign-In)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="firebase-bg">
+          <mxGeometry x="20" y="35" width="150" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="firestore" value="Cloud Firestore&#xa;(persistentLocalCache)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="firebase-bg">
+          <mxGeometry x="195" y="35" width="175" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="storage" value="Firebase Storage&#xa;(写真 WebP ≤1024px)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="firebase-bg">
+          <mxGeometry x="395" y="35" width="175" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="offlinecache" value="オフラインキャッシュ&#xa;(自動)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" vertex="1" parent="firebase-bg">
+          <mxGeometry x="595" y="35" width="195" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Card Library ===== -->
+        <mxCell id="cardlib-bg" value="絵カードライブラリ (静的アセット)" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="660" width="260" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="cardlib" value="/public/card-library/*.svg&#xa;(Workbox CacheFirst)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="cardlib-bg">
+          <mxGeometry x="20" y="35" width="220" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Firebase Functions Layer ===== -->
+        <mxCell id="functions-bg" value="Firebase Functions v2  (asia-northeast1)" style="swimlane;startSize=30;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="770" width="820" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="parseschedulejob" value="parseScheduleJob&#xa;時間割インポート&#xa;importJobs/{jobId} トリガー&#xa;Storage画像 → Gemma 4 vision → schedules" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="functions-bg">
+          <mxGeometry x="20" y="35" width="250" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="generatestoryjob" value="generateStoryJob&#xa;変更まんが生成&#xa;storyJobs/{jobId} トリガー&#xa;状況テキスト → Gemma 4 → VisualPanel[]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="functions-bg">
+          <mxGeometry x="290" y="35" width="250" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="functions-note" value="GEMMA_API_KEY&#xa;(Firebase Secrets)" style="text;html=1;strokeColor=#b85450;fillColor=#fff0f0;align=center;verticalAlign=middle;fontSize=10;rounded=1;" vertex="1" parent="functions-bg">
+          <mxGeometry x="570" y="45" width="225" height="45" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Google AI (Gemma 4) ===== -->
+        <mxCell id="gemma-bg" value="Google AI  (Gemma 4 API)" style="swimlane;startSize=30;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="900" y="770" width="260" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="gemma" value="Gemma 4 31B&#xa;@google/genai&#xa;Vision（OCR）&#xa;+ テキスト生成" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontSize=11;" vertex="1" parent="gemma-bg">
+          <mxGeometry x="20" y="35" width="220" height="65" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Firestore Data Model ===== -->
+        <mxCell id="datamodel-bg" value="Firestoreデータモデル  users/{uid}/" style="swimlane;startSize=30;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="40" y="900" width="1120" height="165" as="geometry" />
+        </mxCell>
+
+        <!-- Row 1: 既存コレクション -->
+        <mxCell id="dm-schedules" value="schedules/{id}&#xa;Schedule (Places[]→Blocks[]→Steps[])" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="20" y="38" width="205" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dm-progress" value="dailyProgress/{id}&#xa;completedBlockIds[]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="240" y="38" width="165" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dm-images" value="images/{key}&#xa;StoredImage (URL→Storage)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="420" y="38" width="165" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dm-usercards" value="userCards/{id}&#xa;UserCard (place/activity)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="600" y="38" width="165" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dm-coping" value="copingCards/{id}&#xa;CopingCard" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="780" y="38" width="135" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dm-sublocation" value="subLocationPresets/{id}&#xa;SubLocationPreset" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="930" y="38" width="165" height="55" as="geometry" />
+        </mxCell>
+
+        <!-- Row 2: AI関連コレクション -->
+        <mxCell id="dm-visualstories" value="visualStories/{id}&#xa;VisualStory (変更まんが)&#xa;panels[], seenAt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="20" y="103" width="205" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="dm-storyjobs" value="storyJobs/{jobId}&#xa;status: pending→done&#xa;Functions トリガー" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="240" y="103" width="165" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="dm-importjobs" value="importJobs/{jobId}&#xa;status: pending→done&#xa;Functions トリガー" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontSize=11;" vertex="1" parent="datamodel-bg">
+          <mxGeometry x="420" y="103" width="165" height="52" as="geometry" />
+        </mxCell>
+
+        <!-- ===== Arrows ===== -->
+        <!-- Vercel → App -->
+        <mxCell id="e1" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="vercel-bg" target="app-bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Router → Viewer -->
+        <mxCell id="e2" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="router" target="viewer-bg" parent="app-bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Router → Admin -->
+        <mxCell id="e3" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="router" target="admin-bg" parent="app-bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- AuthGate → Router -->
+        <mxCell id="e4" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="authgate" target="router" parent="app-bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- App → Firebase -->
+        <mxCell id="e5" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="app-bg" target="firebase-bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Repo → Firestore -->
+        <mxCell id="e6" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="schedulerepo" target="firestore" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- imageRepo → Storage -->
+        <mxCell id="e7" style="edgeStyle=orthogonalEdgeStyle;" edge="1" source="imagerepo" target="storage" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Firebase Functions → Gemma API -->
+        <mxCell id="e8" value="API call" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" source="functions-bg" target="gemma-bg" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- Firebase Functions → Firestore (write result) -->
+        <mxCell id="e9" value="onSnapshot&#xa;(job trigger)" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" source="functions-bg" target="firestore" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- parseScheduleJob → Storage (read image) -->
+        <mxCell id="e10" value="画像取得" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" source="parseschedulejob" target="storage" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- StoryBuilderModal → storyJobs (create) -->
+        <mxCell id="e11" value="job作成" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" source="storybuilder" target="firestore" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <!-- ScheduleImporter → importJobs (create) -->
+        <mxCell id="e12" value="job作成" style="edgeStyle=orthogonalEdgeStyle;fontSize=10;" edge="1" source="storyimporter" target="firestore" parent="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
